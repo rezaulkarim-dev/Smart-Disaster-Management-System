@@ -1,0 +1,277 @@
+/* ==========================================================
+   Smart Disaster Management System — Glassmorphism Theme
+   ========================================================== */
+
+:root {
+    --glass-bg: rgba(15, 23, 42, 0.48);
+    --glass-bg-strong: rgba(15, 23, 42, 0.68);
+    --glass-card: rgba(255, 255, 255, 0.13);
+    --glass-card-hover: rgba(255, 255, 255, 0.20);
+    --glass-border: rgba(255, 255, 255, 0.26);
+    --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    --accent-cyan: #38bdf8;
+    --accent-emerald: #34d399;
+    --accent-amber: #fbbf24;
+    --accent-red: #fb7185;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #ffffff;
+    background-color: #0b1324;
+    overflow: hidden;
+}
+
+/* Accessibility Modes */
+body.large-text {
+    font-size: 1.18rem;
+}
+body.large-text .btn {
+    font-size: 1.1rem;
+    padding: 0.7rem 1.3rem;
+}
+body.high-contrast .glass-panel,
+body.high-contrast .glass-card {
+    background: rgba(5, 10, 20, 0.88) !important;
+    border: 2px solid #ffffff !important;
+}
+
+/* Floating Glass Top Navigation */
+.glass-navbar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(96%, 1320px);
+    z-index: 1050;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 0.6rem 1.2rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.nav-pill-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.86rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.3px;
+}
+
+.nav-pill-link:hover,
+.nav-pill-link.active {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* Right-Side Snap Dot Indicator */
+.snap-dots {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(14px);
+    padding: 10px 8px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.snap-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.38);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.snap-dot.active {
+    background: #38bdf8;
+    transform: scale(1.35);
+    box-shadow: 0 0 10px #38bdf8;
+}
+
+/* Full-Page Vertical Snap Container */
+.snap-container {
+    height: 100vh;
+    width: 100vw;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.snap-section {
+    position: relative;
+    min-height: 100vh;
+    height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 88px 1.25rem 1.5rem;
+    overflow-y: auto;
+}
+
+/* Dark Frosted Overlay for Crisp Readability over Disaster Photos */
+.snap-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(8, 15, 32, 0.72) 0%,
+        rgba(15, 28, 56, 0.58) 50%,
+        rgba(8, 15, 32, 0.76) 100%
+    );
+    z-index: 1;
+}
+
+.section-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1240px;
+}
+
+/* Core Glassmorphism Containers */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    padding: 1.75rem;
+}
+
+.glass-card {
+    background: var(--glass-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.glass-card:hover {
+    background: var(--glass-card-hover);
+    transform: translateY(-2px);
+}
+
+/* Giant Kid-Friendly 1-Tap SOS Button */
+.btn-sos-giant {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    border-radius: 24px;
+    padding: 1.25rem 2.4rem;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 14px 30px rgba(220, 38, 38, 0.45);
+    animation: sosPulse 2s infinite;
+    transition: transform 0.18s ease;
+}
+
+.btn-sos-giant:hover {
+    color: #ffffff;
+    transform: scale(1.03);
+}
+
+@keyframes sosPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65), 0 14px 30px rgba(220, 38, 38, 0.45); }
+    70%  { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0), 0 14px 30px rgba(220, 38, 38, 0.45); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 14px 30px rgba(220, 38, 38, 0.45); }
+}
+
+/* Interactive GIS Map Styling */
+#chattogramMap {
+    height: 100%;
+    min-height: 465px;
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid var(--glass-border);
+    z-index: 5;
+}
+
+.glow-marker {
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+}
+.glow-shelter  { background: #10b981; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.35), 0 0 14px #10b981; }
+.glow-hospital { background: #38bdf8; box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.35), 0 0 14px #38bdf8; }
+.glow-hazard   { background: #f43f5e; box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.38), 0 0 16px #f43f5e; }
+
+/* Glass Form Inputs & Modals */
+.glass-input, .glass-select {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    color: #ffffff !important;
+    border-radius: 12px;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.glass-select option {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.modal-glass .modal-content {
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    color: #ffffff;
+}
+
+.hazard-choice-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 0.85rem 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.hazard-choice-btn.active,
+.hazard-choice-btn:hover {
+    background: rgba(239, 68, 68, 0.35);
+    border-color: #fb7185;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 991px) {
+    .snap-dots { display: none; }
+    #chattogramMap { height: 320px; }
+}
