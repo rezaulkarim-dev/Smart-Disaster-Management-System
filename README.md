@@ -1,6 +1,10 @@
 # 🚨 Smart Disaster Management System (SDMS)
 
 A lightweight, real-time web-based disaster response and emergency coordination platform tailored for **Chattogram, Bangladesh**. Built for **CSE 410: System Analysis and Design Lab** at the **University of Science and Technology Chittagong (USTC)**, SDMS bridges the gap between vulnerable citizens, regional disaster control rooms, and field volunteer responders.
+Team Members: 
+     1. Md Rezaul Karim
+     1. Farhan Uddin
+     1. Md Sajjed Hossin
 
 🌐 **Live Demo:** [http://smartdisastersystem.infinityfreeapp.com/](http://smartdisastersystem.infinityfreeapp.com/)
 
